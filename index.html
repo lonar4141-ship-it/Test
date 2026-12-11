@@ -133,8 +133,14 @@ input:focus{border-color:var(--accent)}
   </div>
 </div>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" onerror="window.__peerFail=1"></script>
 <script>
+if (typeof Peer === 'undefined') {
+  document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>');
+}
+</script>
+<script>
+/* ================== ШАХМАТНАЯ ЛОГИКА ================== */
 const FILES = 'abcdefgh';
 const GLYPH = {K:'♚', Q:'♛', R:'♜', B:'♝', N:'♞', P:'♟'};
 const opp = c => c === 'w' ? 'b' : 'w';
@@ -472,9 +478,4 @@ function updateOverlay() {
   o.hidden = false;
   $('ovTitle').textContent = G.over.title;
   $('ovSub').textContent = G.over.sub || '';
-  $('rematchBtn').hidden = !!G.over.disconnected;
-  $('ovNote').hidden = !!G.over.disconnected;
-}
-
-/* ================== СЕТЬ (PeerJS) ================== */
-function send(obj) { try { if (conn && conn.open) conn.send
+  $('rematchBtn').hidde
